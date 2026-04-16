@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HA Store — Lo Mejor en Audio Premium</title>
+<link rel="icon" href="Fotos/Icon.png" type ="image/png">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8D48B;
+  --gold-bright: #FFFFFF;
+  --gold-dark: #8B6914;
+  --silver: #D8D8D8;
+  --silver-light: #F0F0F0;
+  --platinum: #B8B8B8;
+  --accent: #E8E8E8;
+  --black: #0A0A0A;
+  --black-light: #141414;
+  --black-card: #1A1A1A;
+  --black-soft: #222222;
+  --white: #FAFAFA;
+  --gray: #888888;
+  --gradient-gold: linear-gradient(135deg, #C9A84C, #E8D48B, #FFFFFF, #E8D48B, #C9A84C);
+  --gradient-gold-text: linear-gradient(135deg, #FFFFFF, #E8D48B, #C9A84C);
+  --gradient-silver: linear-gradient(135deg, #B8B8B8, #FFFFFF, #D8D8D8, #FFFFFF, #B8B8B8);
+  --gradient-mix: linear-gradient(135deg, #FFFFFF 0%, #E8D48B 50%, #FFFFFF 100%);
+  --gradient-dark: linear-gradient(180deg, #0A0A0A 0%, #141414 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-dark) var(--black);
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ============ PRELOADER ============ */
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+.preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.preloader-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 4rem;
+  font-weight: 900;
+  background: var(--gradient-gold-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: pulse-glow 1.5s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { filter: brightness(1); transform: scale(1); }
+  50% { filter: brightness(1.3); transform: scale(1.05); }
+}
+
+/* ============ PARTICLE BG ============ */
+.particles-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ============ NAVBAR ============ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(0px);
+}
+.navbar.scrolled {
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+  padding: 0.7rem 2rem;
+}
+.nav-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  background: var(--gradient-gold-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 3px;
+  cursor: pointer;
+  position: relative;
+}
+.nav-logo span {
+  font-size: 0.7rem;
+  display: block;
+  text-align: center;
+  letter-spacing: 8px;
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  align-items: center;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--gray);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--gradient-gold);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  padding: 0.6rem 1.8rem;
+  background: var(--gradient-gold);
+  color: var(--black) !important;
+  border-radius: 50px;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 30px rgba(201, 168, 76, 0.35) !important;
+}
+
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+}
+.mobile-toggle span {
+  width: 28px;
+  height: 2px;
+  background: var(--gold);
+  transition: all 0.3s ease;
+}
+.mobile-toggle.active span:nth-child(1) { transform: rotate(45deg) translateY(7px); }
+.mobile-toggle.active span:nth-child(2) { opacity: 0; }
+.mobile-toggle.active span:nth-child(3) { transform: rotate(-45deg) translateY(-7px); }
+
+/* ============ HERO ============ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 1;
+}
+.hero-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(201, 168, 76, 0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 30%, rgba(139, 105, 20, 0.06) 0%, transparent 50%);
+}
+.hero-border-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-gold);
+}
+.hero-content {
+  text-align: center;
+  z-index: 2;
+  padding: 2rem;
+  max-width: 900px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.5s;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.hero-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.7s;
+}
+.hero-title .gold {
+  background: var(--gradient-gold-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+}
+.hero-subtitle {
+  font-size: clamp(0.9rem, 2vw, 1.15rem);
+  color: var(--gray);
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.9s;
+}
+.hero-buttons {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 1.1s;
+}
+.btn-primary {
+  padding: 1rem 2.5rem;
+  background: var(--gradient-gold);
+  color: var(--black);
+  border: none;
+  border-radius: 50px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(201, 168, 76, 0.4);
+}
+.btn-outline {
+  padding: 1rem 2.5rem;
+  background: transparent;
+  color: var(--gold-light);
+  border: 1.5px solid rgba(201, 168, 76, 0.4);
+  border-radius: 50px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+.btn-outline:hover {
+  background: rgba(201, 168, 76, 0.1);
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 1.5s;
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+@keyframes scroll-pulse {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(0.5); opacity: 0.3; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ MARQUEE ============ */
+.marquee-section {
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(201, 168, 76, 0.1);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  background: rgba(20, 20, 20, 0.5);
+}
+.marquee-track {
+  display: flex;
+  gap: 3rem;
+  animation: marquee 25s linear infinite;
+  width: max-content;
+}
+.marquee-item {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.marquee-item::after {
+  content: '◆';
+  color: var(--gold);
+  font-size: 0.5rem;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ============ FEATURED PRODUCTS ============ */
+.section { padding: 6rem 2rem; position: relative; z-index: 1; }
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.section-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: block;
+}
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+.section-title .gold {
+  background: var(--gradient-gold-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.section-line {
+  width: 60px;
+  height: 2px;
+  background: var(--gradient-gold);
+  margin: 0 auto;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.product-card {
+  background: var(--black-card);
+  border: 1px solid rgba(201, 168, 76, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  position: relative;
+  cursor: pointer;
+}
+.product-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(201, 168, 76, 0.25);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(201, 168, 76, 0.08);
+}
+.product-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.3rem 0.8rem;
+  background: var(--gradient-gold);
+  color: var(--black);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 50px;
+  z-index: 2;
+}
+.product-image {
+  width: 100%;
+  height: 280px;
+  background: linear-gradient(135deg, var(--black-light), var(--black-soft));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.product-image .product-icon {
+  font-size: 5rem;
+  opacity: 0.9;
+}
+.product-image::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to top, var(--black-card), transparent);
+}
+.product-info {
+  padding: 1.5rem;
+}
+.product-category {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.product-desc {
+  font-size: 0.8rem;
+  color: var(--gray);
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+}
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.product-price {
+  font-family: 'Cinzel', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: var(--gradient-gold-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.product-price small {
+  font-size: 0.75rem;
+  -webkit-text-fill-color: var(--gray);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+}
+.product-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gradient-gold);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-size: 1.2rem;
+}
+.product-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.4);
+}
+
+/* ============ SHOWCASE (Speaker Diagonal) ============ */
+.showcase {
+  position: relative;
+  z-index: 1;
+  padding: 7rem 2rem;
+  overflow: hidden;
+}
+.showcase-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+}
+.showcase-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 75% 50%, rgba(232, 212, 139, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 25% 50%, rgba(255, 255, 255, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+.showcase-text {
+  position: relative;
+  z-index: 2;
+}
+.showcase-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1rem;
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(232, 212, 139, 0.25);
+  border-radius: 50px;
+}
+.showcase-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+}
+.showcase-title .gold {
+  background: var(--gradient-mix);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.showcase-desc {
+  color: var(--gray);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 2.2rem;
+  max-width: 480px;
+}
+.showcase-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+.showcase-stat {
+  display: flex;
+  flex-direction: column;
+}
+.showcase-stat .num {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: var(--gradient-mix);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.showcase-stat .lbl {
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 0.2rem;
+}
+
+/* Speaker visual side */
+.showcase-visual {
+  position: relative;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.showcase-glow {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(232, 212, 139, 0.18) 0%, rgba(232, 212, 139, 0.06) 35%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(20px);
+  animation: pulse-aura 4s ease-in-out infinite;
+}
+@keyframes pulse-aura {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+.showcase-rings {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.showcase-ring {
+  position: absolute;
+  border: 1.5px solid rgba(232, 212, 139, 0.3);
+  border-radius: 50%;
+  animation: ring-expand 4s ease-out infinite;
+}
+.showcase-ring:nth-child(1) { width: 280px; height: 280px; animation-delay: 0s; }
+.showcase-ring:nth-child(2) { width: 280px; height: 280px; animation-delay: 1.3s; }
+.showcase-ring:nth-child(3) { width: 280px; height: 280px; animation-delay: 2.6s; }
+@keyframes ring-expand {
+  0% { transform: scale(0.6); opacity: 0; border-color: rgba(255, 255, 255, 0.5); }
+  20% { opacity: 0.8; }
+  100% { transform: scale(1.7); opacity: 0; border-color: rgba(232, 212, 139, 0.1); }
+}
+.showcase-speaker {
+  position: relative;
+  width: 420px;
+  max-width: 90%;
+  z-index: 2;
+  transform: rotate(-15deg);
+  animation: float-tilt 6s ease-in-out infinite;
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 60px rgba(232, 212, 139, 0.25));
+}
+@keyframes float-tilt {
+  0%, 100% { transform: rotate(-15deg) translateY(0); }
+  50% { transform: rotate(-12deg) translateY(-18px); }
+}
+.showcase-shine {
+  position: absolute;
+  top: 10%;
+  right: 5%;
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  color: var(--gold-light);
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 212, 139, 0.3);
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  z-index: 3;
+  animation: badge-float 5s ease-in-out infinite;
+}
+.showcase-shine.bottom {
+  top: auto;
+  right: auto;
+  bottom: 12%;
+  left: 5%;
+  animation-delay: 1.5s;
+}
+@keyframes badge-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 900px) {
+  .showcase-inner { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+  .showcase-desc { margin-left: auto; margin-right: auto; }
+  .showcase-stats { justify-content: center; }
+  .showcase-visual { height: 400px; }
+  .showcase-speaker { width: 320px; }
+  .showcase-glow { width: 360px; height: 360px; }
+  .showcase-ring:nth-child(1),
+  .showcase-ring:nth-child(2),
+  .showcase-ring:nth-child(3) { width: 220px; height: 220px; }
+}
+
+/* ============ CATEGORIES (full hub) ============ */
+.categories-hub {
+  background: linear-gradient(180deg, transparent 0%, rgba(232, 212, 139, 0.025) 50%, transparent 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.category-card {
+  background: var(--black-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.category-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-mix);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+.category-card:hover::before { transform: scaleX(1); }
+.category-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(232, 212, 139, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(232, 212, 139, 0.06);
+}
+.category-card.alt::before { background: var(--gradient-silver); }
+.category-card.alt:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 255, 255, 0.05);
+}
+.category-icon {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  display: block;
+  filter: grayscale(0);
+}
+.category-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: 1.5px;
+  color: var(--white);
+}
+.category-card.alt .category-name {
+  background: var(--gradient-silver);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.category-card:not(.alt) .category-name {
+  background: var(--gradient-mix);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.category-count {
+  font-size: 0.72rem;
+  color: var(--gray);
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.category-card.alt .category-count { color: var(--silver); }
+
+/* Browse all button (in products section) */
+.browse-all-wrap {
+  text-align: center;
+  margin-top: 3rem;
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1rem 2.5rem;
+  background: transparent;
+  color: var(--white);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+.btn-ghost::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-mix);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+.btn-ghost:hover {
+  color: var(--black);
+  border-color: var(--gold-light);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(232, 212, 139, 0.2);
+}
+.btn-ghost:hover::before { opacity: 1; }
+.btn-ghost .arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.btn-ghost:hover .arrow { transform: translateX(4px); }
+
+/* ============ BANNER / CTA ============ */
+.cta-banner {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 4rem;
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.1) 0%, rgba(139, 105, 20, 0.05) 100%);
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  border-radius: 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.05) 0%, transparent 50%);
+  animation: rotate-slow 20s linear infinite;
+}
+@keyframes rotate-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.cta-banner > * { position: relative; z-index: 1; }
+.cta-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+.cta-text {
+  color: var(--gray);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============ FEATURES ============ */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.feature-card {
+  padding: 2.5rem 2rem;
+  background: var(--black-card);
+  border: 1px solid rgba(201, 168, 76, 0.06);
+  border-radius: 16px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.feature-card:hover {
+  border-color: rgba(201, 168, 76, 0.2);
+  transform: translateY(-4px);
+}
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1.2rem;
+  display: block;
+}
+.feature-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: var(--gold-light);
+}
+.feature-desc {
+  font-size: 0.8rem;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+/* ============ TESTIMONIALS ============ */
+.testimonials-track {
+  display: flex;
+  gap: 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.testimonials-track::-webkit-scrollbar { height: 4px; }
+.testimonials-track::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+.testimonial-card {
+  min-width: 340px;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  padding: 2rem;
+  background: var(--black-card);
+  border: 1px solid rgba(201, 168, 76, 0.08);
+  border-radius: 16px;
+}
+.testimonial-stars {
+  color: var(--gold-bright);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+}
+.testimonial-text {
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+  font-style: italic;
+}
+.testimonial-author {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.testimonial-location {
+  font-size: 0.7rem;
+  color: var(--gold);
+  margin-top: 0.2rem;
+}
+
+/* ============ INSTAGRAM FLOAT ============ */
+.instagram-float {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(225, 48, 108, 0.4);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.instagram-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 30px rgba(225, 48, 108, 0.6);
+}
+.instagram-float svg { width: 28px; height: 28px; fill: white; }
+
+/* ============ FLOAT CONTAINER ============ */
+.float-buttons {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  align-items: center;
+}
+.float-buttons .instagram-float,
+.float-buttons .whatsapp-float {
+  position: static;
+  animation: none;
+}
+.float-buttons .instagram-float:hover,
+.float-buttons .whatsapp-float:hover {
+  transform: scale(1.1);
+}
+.float-label {
+  position: absolute;
+  right: 72px;
+  background: rgba(10, 10, 10, 0.9);
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateX(8px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.float-btn-wrap { position: relative; }
+.float-btn-wrap:hover .float-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ============ FOOTER ============ */
+.footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(201, 168, 76, 0.1);
+  padding: 4rem 2rem 2rem;
+  background: var(--black-light);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.footer-brand .footer-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  background: var(--gradient-gold-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+  display: block;
+}
+.footer-brand p {
+  color: var(--gray);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+.footer-socials {
+  display: flex;
+  gap: 0.8rem;
+}
+.footer-socials a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--gold);
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+.footer-socials a:hover {
+  background: var(--gradient-gold);
+  color: var(--black);
+  border-color: transparent;
+}
+.footer-col h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--gold-light);
+  margin-bottom: 1.5rem;
+}
+.footer-col a {
+  display: block;
+  color: var(--gray);
+  text-decoration: none;
+  font-size: 0.8rem;
+  padding: 0.4rem 0;
+  transition: color 0.3s ease;
+}
+.footer-col a:hover { color: var(--gold-light); }
+.footer-bottom {
+  max-width: 1300px;
+  margin: 3rem auto 0;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(201, 168, 76, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-bottom p {
+  color: var(--gray);
+  font-size: 0.75rem;
+}
+.footer-bottom a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+/* ============ WHATSAPP FLOAT ============ */
+.whatsapp-float {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+}
+.whatsapp-float svg { width: 30px; height: 30px; fill: white; }
+
+/* ============ ANIMATIONS ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============ MOBILE ============ */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 10, 0.97);
+    backdrop-filter: blur(20px);
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    z-index: 999;
+  }
+  .nav-links.open a { font-size: 1.2rem; }
+  .mobile-toggle { display: flex; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .cta-banner { padding: 2.5rem 1.5rem; }
+}
+@media (max-width: 600px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .products-grid { grid-template-columns: 1fr; }
+  .categories-grid { grid-template-columns: 1fr 1fr; }
+  .hero-content { padding: 1rem; }
+}
+
+/* Gold shimmer animation for elements */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(232, 212, 139, 0.1), transparent);
+  animation: shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader">
+  <div class="preloader-logo">HA STORE</div>
+</div>
+
+<!-- Particles -->
+<canvas class="particles-canvas" id="particles"></canvas>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    HA
+    <span>STORE</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#inicio" onclick="closeNav()">Inicio</a></li>
+    <li><a href="#productos" onclick="closeNav()">Productos</a></li>
+    <li><a href="productos.html">Catálogo</a></li>
+    <li><a href="#nosotros" onclick="closeNav()">Nosotros</a></li>
+    <li><a href="#contacto" onclick="closeNav()" class="nav-cta">Comprar</a></li>
+  </ul>
+  <div class="mobile-toggle" id="mobileToggle" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="inicio">
+  <div class="hero-bg-gradient"></div>
+  <div class="hero-border-top"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      
+     Envíos a toda Lima
+    
+    </div>
+    <h1 class="hero-title">
+      <span class="gold">Audio Premium</span><br>a tu Alcance
+    </h1>
+    <p class="hero-subtitle">
+      Descubre lo mejor de JBL y Apple. Parlantes, audífonos y accesorios originales con la calidad que mereces, al mejor precio de Lima.
+    </p>
+    <div class="hero-buttons">
+      <a href="#productos" class="btn-primary">Ver Productos ↓</a>
+      <a href="https://wa.me/51929846395" class="btn-outline" target="_blank"> WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">JBL Original</span>
+    <span class="marquee-item">Apple Certified</span>
+    <span class="marquee-item">Envíos a Todo Lima</span>
+    <span class="marquee-item">Garantía Incluida</span>
+    <span class="marquee-item">Pedidos Hoy</span>
+    <span class="marquee-item">Precios Increíbles</span>
+    <span class="marquee-item">Audio Premium</span>
+    <span class="marquee-item">Calidad Pro</span>
+    <span class="marquee-item">JBL Original</span>
+    <span class="marquee-item">Apple Certified</span>
+    <span class="marquee-item">Envíos a Todo Lima</span>
+    <span class="marquee-item">Garantía Incluida</span>
+    <span class="marquee-item">Pedidos Hoy</span>
+    <span class="marquee-item">Precios Increíbles</span>
+    <span class="marquee-item">Audio Premium</span>
+    <span class="marquee-item">Calidad Pro</span>
+  </div>
+</div>
+
+<!-- Products Showcase -->
+<section class="showcase" id="productos">
+  <div class="showcase-bg"></div>
+  <div class="showcase-inner">
+    <div class="showcase-text reveal">
+      <span class="showcase-tag">✦ Colección Destacada</span>
+      <h2 class="showcase-title">Audio que <br><span class="gold">Se Siente</span></h2>
+      <p class="showcase-desc">
+        Descubre la línea completa de parlantes JBL, audífonos Apple y accesorios originales. Calidad premium, sonido profesional y los mejores precios de Lima.
+      </p>
+      <div class="showcase-stats">
+        <div class="showcase-stat">
+          <span class="num">100%</span>
+          <span class="lbl">Originales</span>
+        </div>
+        <div class="showcase-stat">
+          <span class="num">+50</span>
+          <span class="lbl">Clientes</span>
+        </div>
+        <div class="showcase-stat">
+          <span class="num">24h</span>
+          <span class="lbl">Envío Lima</span>
+        </div>
+      </div>
+      <a href="productos.html" class="btn-primary">Ver Productos →</a>
+    </div>
+
+    <div class="showcase-visual reveal">
+      <div class="showcase-glow"></div>
+      <div class="showcase-rings">
+        <div class="showcase-ring"></div>
+        <div class="showcase-ring"></div>
+        <div class="showcase-ring"></div>
+      </div>
+      <span class="showcase-shine">✦ JBL ORIGINAL</span>
+      <span class="showcase-shine bottom">PRO SOUND</span>
+      <img src="Fotos/JBL4.png" alt="JBL Speaker" class="showcase-speaker">
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA Banner -->
+<section class="section">
+  <div class="cta-banner reveal">
+    <h2 class="cta-title"><span class="gold">¿Listo para el mejor audio?</span></h2>
+    <p class="cta-text">Haz tu pedido hoy por WhatsApp y recibe tu producto con envío a toda Lima. ¡Precios que no encontrarás en otro lado!</p>
+    <a href="https://wa.me/51929846395?text=Hola! Quiero hacer un pedido" class="btn-primary" target="_blank">Pedir por WhatsApp</a>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section" id="nosotros">
+  <div class="section-header reveal">
+    <span class="section-tag">✦ ¿Por qué elegirnos?</span>
+    <h2 class="section-title">La Experiencia <span class="gold">HA Store</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <span class="feature-icon">
+        <img src="Fotos/Chek.png" alt="Check" style="width:100px; height:100px; object-fit:contain;">
+      </span>
+      <div class="feature-title">100% Originales</div>
+      <div class="feature-desc">Todos nuestros productos son originales con garantía. Calidad certificada JBL y Apple.</div>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">
+        <img src="Fotos/Rocket.png" alt="Rocket" style="width:90px; height:90px; object-fit:contain;">
+      </span>
+      <div class="feature-title">Envío Rápido</div>
+      <div class="feature-desc">Envíos a toda Lima. Recibe tu producto lo antes posible en la comodidad de tu hogar.</div>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">
+        <img src="Fotos/cashBag.png" alt="BolsaDeDinero" style="width:90px; height:90px; object-fit:contain;">
+      </span>
+      <div class="feature-title">Mejor Precio</div>
+      <div class="feature-desc">Los precios más competitivos del mercado. Calidad premium sin romper tu presupuesto.</div>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">
+        <img src="Fotos/Mensaje.png" alt="Mensaje" style="width:90px; height:90px; object-fit:contain;">
+      </span>
+      <div class="feature-title">Atención Personal</div>
+      <div class="feature-desc">Te asesoramos por WhatsApp para que elijas el producto perfecto para ti.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section">
+  <div class="section-header reveal">
+    <span class="section-tag">✦ Opiniones</span>
+    <h2 class="section-title">Clientes <span class="gold">Satisfechos</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="testimonials-track">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">"Compré el JBL Go 4 Pro y el sonido es increíble. El envío fue súper rápido, llegó al día siguiente. Totalmente recomendado."</div>
+      <div class="testimonial-author">Carlos M.</div>
+      <div class="testimonial-location">San Isidro, Lima</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">"Los AirPods Max que compré son originales y a un precio increíble. La atención por WhatsApp fue muy rápida y amable."</div>
+      <div class="testimonial-author">María F.</div>
+      <div class="testimonial-location">Miraflores, Lima</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">"Ya es la tercera vez que compro en HA Store. Los cables son de excelente calidad y los precios no se consiguen en otro lado."</div>
+      <div class="testimonial-author">Diego R.</div>
+      <div class="testimonial-location">Surco, Lima</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-text">"El power bank que compré tiene una capacidad brutal. Me dura todo el día cargando mi iPhone. Excelente producto."</div>
+      <div class="testimonial-author">Lucía P.</div>
+      <div class="testimonial-location">La Molina, Lima</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer" id="contacto">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">HA STORE</span>
+      <p>Lo mejor de JBL y Apple llegó a Lima. Audio premium, accesorios originales y los mejores precios. Tu tienda de confianza.</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/hastore.pe" target="_blank" title="Instagram">
+         <img src="Fotos/Insta.png" alt="Instagram" style="width:16px; height:16px; object-fit:contain;">
+        </a>
+        <a href="https://wa.me/51929846395" target="_blank" title="WhatsApp">
+           <img src="Fotos/Mensaje.png" alt="Mensaje" style="width:16px; height:16px; object-fit:contain;">
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Productos</h4>
+      <a href="productos.html?cat=parlantes">Parlantes JBL</a>
+      <a href="productos.html?cat=audifonos">Audífonos</a>
+      <a href="productos.html?cat=airpods">AirPods</a>
+      <a href="productos.html?cat=powerbanks">Power Banks</a>
+      <a href="productos.html?cat=cables">Cables & Accesorios</a>
+      <a href="productos.html?cat=microfonos">Micrófonos</a>
+    </div>
+    <div class="footer-col">
+      <h4>Tienda</h4>
+      <a href="#inicio">Inicio</a>
+      <a href="productos.html">Catálogo</a>
+      <a href="#nosotros">Sobre Nosotros</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <a href="https://wa.me/51929846395" target="_blank">WhatsApp</a>
+      <a href="https://instagram.com/hastore.pe" target="_blank">@hastore.pe</a>
+      <a href="https://hbstore.com.pe" target="_blank">hastore.com.pe</a>
+      <a href="#">Lima, Perú</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 HA Store. Todos los derechos reservados.</p>
+    <p>Hecho por Nelson D.P.N.<a href="#">Lima, Perú</a></p>
+  </div>
+</footer>
+
+<!-- Float Buttons -->
+<div class="float-buttons">
+  <div class="float-btn-wrap">
+    <span class="float-label">@hastoree.pe</span>
+    <a class="instagram-float" href="https://www.instagram.com/hastore.pe/" target="_blank" title="Síguenos en Instagram">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+    </a>
+  </div>
+  <div class="float-btn-wrap">
+    <span class="float-label">WhatsApp</span>
+    <a class="whatsapp-float" href="https://wa.me/51929846395?text=Hola! Estoy interesado en sus productos" target="_blank" title="Chatea con nosotros">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+  </div>
+</div>
+
+<script>
+// Preloader
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('hidden');
+  }, 1200);
+});
+
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile nav
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+  document.getElementById('mobileToggle').classList.toggle('active');
+}
+function closeNav() {
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('mobileToggle').classList.remove('active');
+}
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, i * 100);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+reveals.forEach(el => revealObserver.observe(el));
+
+// Gold Particles
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 0.5;
+    this.speedY = -(Math.random() * 0.3 + 0.1);
+    this.speedX = (Math.random() - 0.5) * 0.2;
+    this.opacity = Math.random() * 0.5 + 0.1;
+    this.fadeSpeed = Math.random() * 0.005 + 0.002;
+    this.growing = Math.random() > 0.5;
+    // Mix of gold, silver, and white particles for dynamic look
+    const r = Math.random();
+    if (r < 0.35) this.color = '201, 168, 76';        // gold
+    else if (r < 0.7) this.color = '232, 212, 139';    // light gold
+    else this.color = '255, 255, 255';                 // white/silver
+  }
+  update() {
+    this.y += this.speedY;
+    this.x += this.speedX;
+    if (this.growing) {
+      this.opacity += this.fadeSpeed;
+      if (this.opacity >= 0.6) this.growing = false;
+    } else {
+      this.opacity -= this.fadeSpeed;
+      if (this.opacity <= 0) this.reset();
+    }
+    if (this.y < -10) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
